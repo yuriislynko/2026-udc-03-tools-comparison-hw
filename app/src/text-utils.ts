@@ -16,6 +16,12 @@ export function truncate(input: string, maxLength: number, suffix = "..."): stri
   return input.slice(0, maxLength) + suffix;
 }
 
+export function capitalizeWords(input: string): string {
+  // Match whitespace-separated words only, so original spacing (multiple,
+  // leading, trailing) is preserved verbatim — only letter case changes.
+  return input.replace(/\S+/g, (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
+}
+
 export function parseTags(input: string): string[] {
   const tags = input
     .split(/[,#]/)
